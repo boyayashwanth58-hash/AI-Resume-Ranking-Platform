@@ -15,7 +15,6 @@ let candidates = JSON.parse(localStorage.getItem("candidates") || "[]");
 // API HELPER
 // ========================================
 
-
 async function apiRequest(endpoint, method = "GET", body = null) {
 
     const user = getCurrentUser();
@@ -25,7 +24,6 @@ async function apiRequest(endpoint, method = "GET", body = null) {
         throw new Error("Please login first.");
     }
 
-    // Get Cognito authentication session
     const session = await new Promise((resolve, reject) => {
         user.getSession(function(error, session) {
             if (error || !session || !session.isValid()) {
@@ -62,7 +60,6 @@ async function apiRequest(endpoint, method = "GET", body = null) {
 
     return data;
 }
-
 
 
 // ========================================
@@ -251,8 +248,6 @@ document.getElementById("uploadForm").addEventListener(
             return;
         }
 
-        // Validate all selected files before uploading.
-
         for (const file of files) {
 
             const extension =
@@ -306,8 +301,6 @@ document.getElementById("uploadForm").addEventListener(
 
             for (const file of files) {
 
-                // STEP 1: Request pre-signed URL from Lambda.
-
                 const uploadData = await apiRequest(
                     "/upload-url",
                     "POST",
@@ -336,8 +329,6 @@ document.getElementById("uploadForm").addEventListener(
                 const s3Key =
                     uploadData.s3_key;
 
-                // STEP 2: Upload actual PDF to private S3 bucket.
-
                 const uploadResponse = await fetch(
                     uploadData.upload_url,
                     {
@@ -354,8 +345,6 @@ document.getElementById("uploadForm").addEventListener(
                         "S3 upload failed for " + file.name
                     );
                 }
-
-                // STEP 3: Display successful upload.
 
                 const item = document.createElement("p");
 
@@ -526,10 +515,12 @@ document.getElementById("filterButton").addEventListener(
 
         const skill =
             document.getElementById("filterSkill").value.trim();
+
         console.log("Selected skill:", skill);
 
         const score =
             document.getElementById("minScore").value;
+
         console.log("Minimum score:", score);
 
         try {
@@ -542,6 +533,7 @@ document.getElementById("filterButton").addEventListener(
             const result = await apiRequest(
                 "/ranking?" + params.toString()
             );
+
             console.log("Filter API response:", result);
             console.log("Candidates returned:", result.candidates);
 
@@ -567,11 +559,41 @@ document.getElementById("filterButton").addEventListener(
 
 
 // ========================================
-// INITIALIZE APPLICATION
+// LOAD JOBS FROM AWS DYNAMODB
+// ========================================
+
+async function loadAwsJobs() {
+
+    try {
+
+        const result = await apiRequest("/jobs");
+
+        jobs = result.jobs || [];
+
+        localStorage.setItem(
+            "jobs",
+            JSON.stringify(jobs)
+        );
+
+        updateDashboard();
+
+        console.log("AWS jobs loaded:", jobs.length);
+
+    } catch (error) {
+
+        console.error("Failed to load AWS jobs:", error);
+    }
+}
+
+
+// ========================================
+// LOAD CANDIDATES FROM AWS
 // ========================================
 
 async function loadAwsCandidates() {
+
     try {
+
         const result = await apiRequest("/ranking");
 
         candidates = result.candidates || [];
@@ -587,11 +609,20 @@ async function loadAwsCandidates() {
         console.log("AWS candidates loaded:", candidates.length);
 
     } catch (error) {
+
         console.error("Failed to load AWS candidates:", error);
     }
 }
 
+
+// ========================================
+// INITIALIZE APPLICATION
+// ========================================
+
 updateDashboard();
+
+loadAwsJobs();
+
 loadAwsCandidates();
 
 console.log("Connected to AWS backend API.");
