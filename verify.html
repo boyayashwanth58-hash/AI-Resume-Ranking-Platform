@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification - AI ResumeRank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="panel" style="max-width:420px;margin:100px auto;padding:30px;">
+        <h1>AI ResumeRank</h1>
+        <h2>Verify Your Email</h2>
+        <p>Enter the verification code sent to your email.</p>
+
+        <form id="verifyForm">
+            <label>Email Address</label>
+            <input type="email" id="email" required>
+
+            <label>Verification Code</label>
+            <input type="text" id="code" required
+                   placeholder="Enter OTP">
+
+            <button type="submit" id="verifyButton">
+                Verify Email
+            </button>
+        </form>
+
+        <p id="message" class="message"></p>
+
+        <p>Already verified? <a href="login.html">Login here</a></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+    <script src="auth.js"></script>
+
+    <script>
+        const emailInput = document.getElementById("email");
+
+        emailInput.value =
+            sessionStorage.getItem("verificationEmail") || "";
+
+        document.getElementById("verifyForm").addEventListener(
+            "submit", function(event) {
+                event.preventDefault();
+
+                const email = emailInput.value.trim();
+                const code = document.getElementById("code").value.trim();
+                const button = document.getElementById("verifyButton");
+                const message = document.getElementById("message");
+
+                button.disabled = true;
+                button.textContent = "Verifying...";
+
+                const cognitoUser =
+                    new AmazonCognitoIdentity.CognitoUser({
+                        Username: email,
+                        Pool: userPool
+                    });
+
+                cognitoUser.confirmRegistration(
+                    code,
+                    true,
+                    function(error, result) {
+                        button.disabled = false;
+                        button.textContent = "Verify Email";
+
+                        if (error) {
+                            message.textContent = error.message;
+                            message.className = "message error";
+                            return;
+                        }
+
+                        sessionStorage.removeItem("verificationEmail");
+
+                        message.textContent =
+                            "Email verified successfully! Redirecting to login...";
+
+                        message.className = "message success";
+
+                        setTimeout(function() {
+                            window.location.href = "login.html";
+                        }, 1500);
+                    }
+                );
+            }
+        );
+    </script>
+
+</body>
+</html>

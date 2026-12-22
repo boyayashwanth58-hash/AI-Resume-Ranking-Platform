@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Ranking Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>AI ResumeRank</h2>
+        <p class="tagline">Smart Recruitment Platform</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#jobs">Create Job</a>
+            <a href="#upload">Upload Resume</a>
+            <a href="#candidates">Candidates</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>Powered by AWS</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>AI-Based Resume Ranking</h1>
+                <p>Manage jobs, resumes and candidate selection.</p>
+            </div>
+            <div class="admin-info">
+                <span class="admin-circle">A</span>
+                <span>Recruiter</span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <p class="section-description">
+                Overview of your recruitment activities.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3>Total Candidates</h3>
+                    <p id="totalCandidates">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">💼</div>
+                    <h3>Active Jobs</h3>
+                    <p id="totalJobs">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <h3>Top Match</h3>
+                    <p id="topMatch">0%</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>How the platform works</h3>
+                <div class="workflow">
+                    <div>1. Create Job</div>
+                    <span>→</span>
+                    <div>2. Upload Resumes</div>
+                    <span>→</span>
+                    <div>3. AI Analysis</div>
+                    <span>→</span>
+                    <div>4. Candidate Ranking</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CREATE JOB -->
+        <section id="jobs" class="section">
+            <div class="panel">
+                <h2>Create Job</h2>
+                <p class="section-description">
+                    Enter the job details and required skills.
+                </p>
+
+                <form id="jobForm">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle"
+                           placeholder="Example: Python Developer" required>
+
+                    <label for="requiredSkills">Required Skills</label>
+                    <input type="text" id="requiredSkills"
+                           placeholder="Python, Java, SQL, AWS" required>
+
+                    <label for="experience">Minimum Experience (Years)</label>
+                    <input type="number" id="experience"
+                           min="0" value="0" required>
+
+                    <label for="jobDescription">Job Description</label>
+                    <textarea id="jobDescription"
+                              placeholder="Enter job description..."
+                              rows="5" required></textarea>
+
+                    <button type="submit">Create Job</button>
+                </form>
+
+                <p id="jobMessage" class="message"></p>
+                <p id="createdJobId" class="small-info"></p>
+            </div>
+        </section>
+
+        <!-- UPLOAD RESUME -->
+        <section id="upload" class="section">
+            <div class="panel">
+                <h2>Upload Resume</h2>
+                <p class="section-description">
+                    Upload PDF or DOCX resumes for AI-based analysis.
+                </p>
+
+                <form id="uploadForm">
+                    <label for="uploadJobId">Job ID</label>
+                    <input type="text" id="uploadJobId"
+                           placeholder="Enter the created Job ID" required>
+
+                    <label for="resumeFiles">Select Resume Files</label>
+                    <input type="file" id="resumeFiles"
+                           accept=".pdf,.docx"
+                           multiple required>
+
+                    <p class="small-info">
+                        Supported formats: PDF and DOCX.
+                    </p>
+
+                    <button type="submit">Upload Resumes</button>
+                </form>
+
+                <p id="uploadMessage" class="message"></p>
+                <div id="uploadResults"></div>
+            </div>
+        </section>
+
+        <!-- CANDIDATES -->
+        <section id="candidates" class="section">
+            <div class="panel">
+                <h2>Candidate Ranking</h2>
+                <p class="section-description">
+                    View and filter candidates based on AI matching scores.
+                </p>
+
+                <div class="filter-grid">
+                    <div>
+                        <label for="filterJobId">Job ID</label>
+                        <input type="text" id="filterJobId"
+                               placeholder="Enter Job ID">
+                    </div>
+
+                    <div>
+                        <label for="filterSkill">Required Skill</label>
+                        <input type="text" id="filterSkill"
+                               placeholder="Example: Python">
+                    </div>
+
+                    <div>
+                        <label for="minExperience">Min Experience</label>
+                        <input type="number" id="minExperience"
+                               min="0" placeholder="Years">
+                    </div>
+
+                    <div>
+                        <label for="minScore">Minimum Score</label>
+                        <input type="number" id="minScore"
+                               min="0" max="100" placeholder="0–100">
+                    </div>
+                </div>
+
+                <div class="button-row">
+                    <button type="button" id="filterButton">
+                        Filter Candidates
+                    </button>
+
+                    <button type="button" id="rankingButton"
+                            class="secondary-button">
+                        Get Ranking
+                    </button>
+                </div>
+
+                <p id="candidateMessage" class="message"></p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Candidate ID</th>
+                                <th>Skills</th>
+                                <th>Experience</th>
+                                <th>Match Score</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="candidateTable">
+                            <tr>
+                                <td colspan="5" class="empty">
+                                    No candidates available. Create a job
+                                    and upload resumes first.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>AI-Based Resume Ranking and Candidate Filtering Platform</p>
+            <p>Developed using AWS Cloud Services</p>
+        </footer>
+
+    </main>
+
+    
+<script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+<script src="auth.js"></script>
+
+<script>
+    // Hide dashboard until authentication is verified
+    document.body.style.display = "none";
+
+    checkAuthentication(function(isAuthenticated, user) {
+
+        if (!isAuthenticated) {
+            window.location.replace("login.html");
+            return;
+        }
+
+        // Display logged-in user's email
+        const adminInfo = document.querySelector(".admin-info");
+
+        if (adminInfo) {
+            adminInfo.innerHTML = `
+                <span class="admin-circle">A</span>
+                <span>${user.getUsername()}</span>
+                <button type="button" onclick="logoutUser()">
+                    Logout
+                </button>
+            `;
+        }
+
+        document.body.style.display = "";
+
+        // Load dashboard JavaScript only after login
+        const script = document.createElement("script");
+        script.src = "script.js";
+        document.body.appendChild(script);
+    });
+</script>
+</body>
+</html>
