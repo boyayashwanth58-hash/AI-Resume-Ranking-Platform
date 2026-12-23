@@ -1,11 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Resume Ranking Platform</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* DASHBOARD ANALYTICS */
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin: 28px 0;
+        }
+
+        .chart-panel {
+            min-width: 0;
+            padding: 24px;
+        }
+
+        .chart-panel h3 {
+            margin-bottom: 8px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .chart-legend-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        .chart-legend-info p {
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .chart-panel {
+                padding: 16px;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <aside class="sidebar">
@@ -31,6 +93,7 @@
                 <h1>AI-Based Resume Ranking</h1>
                 <p>Manage jobs, resumes and candidate selection.</p>
             </div>
+
             <div class="admin-info">
                 <span class="admin-circle">A</span>
                 <span>Recruiter</span>
@@ -39,12 +102,15 @@
 
         <!-- DASHBOARD -->
         <section id="dashboard" class="section">
+
             <h2>Dashboard</h2>
+
             <p class="section-description">
                 Overview of your recruitment activities.
             </p>
 
             <div class="stats-grid">
+
                 <div class="stat-card">
                     <div class="stat-icon">👥</div>
                     <h3>Total Candidates</h3>
@@ -62,10 +128,59 @@
                     <h3>Top Match</h3>
                     <p id="topMatch">0%</p>
                 </div>
+
             </div>
 
+            <!-- ANALYTICS CHARTS -->
+            <div class="analytics-grid">
+
+                <!-- GROUP PERFORMANCE -->
+                <div class="panel chart-panel">
+
+                    <h3>👥 Group Performance</h3>
+
+                    <p class="section-description">
+                        Combined jobs created and resumes uploaded by each team member.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+
+                    <p id="performanceMessage" class="small-info">
+                        Waiting for member activity data.
+                    </p>
+
+                </div>
+
+                <!-- CANDIDATE DISTRIBUTION -->
+                <div class="panel chart-panel">
+
+                    <h3>📊 Candidate Distribution</h3>
+
+                    <p class="section-description">
+                        Distribution of candidates according to resume match scores.
+                    </p>
+
+                    <div class="chart-container">
+                        <canvas id="candidateChart"></canvas>
+                    </div>
+
+                    <div class="chart-legend-info">
+                        <p>Strong Match: 80–100%</p>
+                        <p>Moderate Match: 50–79%</p>
+                        <p>Low Match: Below 50%</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- WORKFLOW -->
             <div class="panel">
+
                 <h3>How the platform works</h3>
+
                 <div class="workflow">
                     <div>1. Create Job</div>
                     <span>→</span>
@@ -75,108 +190,140 @@
                     <span>→</span>
                     <div>4. Candidate Ranking</div>
                 </div>
+
             </div>
+
         </section>
 
         <!-- CREATE JOB -->
         <section id="jobs" class="section">
+
             <div class="panel">
+
                 <h2>Create Job</h2>
+
                 <p class="section-description">
                     Enter the job details and required skills.
                 </p>
 
                 <form id="jobForm">
+
                     <label for="jobTitle">Job Title</label>
+
                     <input type="text" id="jobTitle"
                            placeholder="Example: Python Developer" required>
 
                     <label for="requiredSkills">Required Skills</label>
+
                     <input type="text" id="requiredSkills"
                            placeholder="Python, Java, SQL, AWS" required>
 
                     <label for="experience">Minimum Experience (Years)</label>
+
                     <input type="number" id="experience"
                            min="0" value="0" required>
 
                     <label for="jobDescription">Job Description</label>
+
                     <textarea id="jobDescription"
                               placeholder="Enter job description..."
                               rows="5" required></textarea>
 
                     <button type="submit">Create Job</button>
+
                 </form>
 
                 <p id="jobMessage" class="message"></p>
                 <p id="createdJobId" class="small-info"></p>
+
             </div>
+
         </section>
 
         <!-- UPLOAD RESUME -->
         <section id="upload" class="section">
+
             <div class="panel">
+
                 <h2>Upload Resume</h2>
+
                 <p class="section-description">
-                    Upload PDF or DOCX resumes for AI-based analysis.
+                    Upload PDF resumes for candidate analysis.
                 </p>
 
                 <form id="uploadForm">
+
                     <label for="uploadJobId">Job ID</label>
+
                     <input type="text" id="uploadJobId"
                            placeholder="Enter the created Job ID" required>
 
                     <label for="resumeFiles">Select Resume Files</label>
+
                     <input type="file" id="resumeFiles"
-                           accept=".pdf,.docx"
+                           accept=".pdf,application/pdf"
                            multiple required>
 
                     <p class="small-info">
-                        Supported formats: PDF and DOCX.
+                        Supported format: PDF.
                     </p>
 
                     <button type="submit">Upload Resumes</button>
+
                 </form>
 
                 <p id="uploadMessage" class="message"></p>
                 <div id="uploadResults"></div>
+
             </div>
+
         </section>
 
         <!-- CANDIDATES -->
         <section id="candidates" class="section">
+
             <div class="panel">
+
                 <h2>Candidate Ranking</h2>
+
                 <p class="section-description">
-                    View and filter candidates based on AI matching scores.
+                    View and filter candidates based on resume matching scores.
                 </p>
 
                 <div class="filter-grid">
+
                     <div>
                         <label for="filterJobId">Job ID</label>
+
                         <input type="text" id="filterJobId"
                                placeholder="Enter Job ID">
                     </div>
 
                     <div>
                         <label for="filterSkill">Required Skill</label>
+
                         <input type="text" id="filterSkill"
                                placeholder="Example: Python">
                     </div>
 
                     <div>
                         <label for="minExperience">Min Experience</label>
+
                         <input type="number" id="minExperience"
                                min="0" placeholder="Years">
                     </div>
 
                     <div>
                         <label for="minScore">Minimum Score</label>
+
                         <input type="number" id="minScore"
                                min="0" max="100" placeholder="0–100">
                     </div>
+
                 </div>
 
                 <div class="button-row">
+
                     <button type="button" id="filterButton">
                         Filter Candidates
                     </button>
@@ -185,12 +332,15 @@
                             class="secondary-button">
                         Get Ranking
                     </button>
+
                 </div>
 
                 <p id="candidateMessage" class="message"></p>
 
                 <div class="table-container">
+
                     <table>
+
                         <thead>
                             <tr>
                                 <th>Candidate ID</th>
@@ -200,61 +350,95 @@
                                 <th>Status</th>
                             </tr>
                         </thead>
+
                         <tbody id="candidateTable">
+
                             <tr>
                                 <td colspan="5" class="empty">
                                     No candidates available. Create a job
                                     and upload resumes first.
                                 </td>
                             </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </section>
 
+        <!-- FOOTER -->
         <footer>
-            <p>AI-Based Resume Ranking and Candidate Filtering Platform</p>
-            <p>Developed using AWS Cloud Services</p>
+
+            <p>
+                AI-Based Resume Ranking and Candidate Filtering Platform
+            </p>
+
+            <p>
+                Developed using AWS Cloud Services
+            </p>
+
         </footer>
 
     </main>
 
-    
-<script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
-<script src="auth.js"></script>
+    <!-- COGNITO AUTHENTICATION -->
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
 
-<script>
-    // Hide dashboard until authentication is verified
-    document.body.style.display = "none";
+    <script src="auth.js"></script>
 
-    checkAuthentication(function(isAuthenticated, user) {
+    <script>
 
-        if (!isAuthenticated) {
-            window.location.replace("login.html");
-            return;
-        }
+        // Hide dashboard until authentication is verified
+        document.body.style.display = "none";
 
-        // Display logged-in user's email
-        const adminInfo = document.querySelector(".admin-info");
+        checkAuthentication(function(isAuthenticated, user) {
 
-        if (adminInfo) {
-            adminInfo.innerHTML = `
-                <span class="admin-circle">A</span>
-                <span>${user.getUsername()}</span>
-                <button type="button" onclick="logoutUser()">
-                    Logout
-                </button>
-            `;
-        }
+            if (!isAuthenticated) {
+                window.location.replace("login.html");
+                return;
+            }
 
-        document.body.style.display = "";
+            // Display logged-in user
+            const adminInfo =
+                document.querySelector(".admin-info");
 
-        // Load dashboard JavaScript only after login
-        const script = document.createElement("script");
-        script.src = "script.js";
-        document.body.appendChild(script);
-    });
-</script>
+            if (adminInfo) {
+
+                adminInfo.innerHTML = "";
+
+                const avatar = document.createElement("span");
+                avatar.className = "admin-circle";
+                avatar.textContent = "A";
+
+                const username = document.createElement("span");
+                username.textContent = user.getUsername();
+
+                const logoutButton = document.createElement("button");
+                logoutButton.type = "button";
+                logoutButton.textContent = "Logout";
+                logoutButton.addEventListener("click", logoutUser);
+
+                adminInfo.appendChild(avatar);
+                adminInfo.appendChild(username);
+                adminInfo.appendChild(logoutButton);
+            }
+
+            document.body.style.display = "";
+
+            // Load dashboard JavaScript after login
+            const script = document.createElement("script");
+
+            script.src = "script.js";
+
+            document.body.appendChild(script);
+
+        });
+
+    </script>
+
 </body>
 </html>
