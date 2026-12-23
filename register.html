@@ -4,53 +4,482 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - AI ResumeRank</title>
+    <title>Create Account - AI ResumeRank</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background:
+                radial-gradient(circle at 15% 20%, #123b72 0%, transparent 35%),
+                radial-gradient(circle at 85% 80%, #35165f 0%, transparent 35%),
+                linear-gradient(135deg, #030817, #07152e, #08091b);
+            color: white;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 20px;
+            position: relative;
+        }
+
+        /* BACKGROUND GLOW */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #087bff;
+            filter: blur(160px);
+            opacity: 0.17;
+            top: -150px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: #8a35ff;
+            filter: blur(160px);
+            opacity: 0.17;
+            bottom: -150px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        /* FLOATING RESUME CARDS */
+
+        .resume-card {
+            position: fixed;
+            width: 175px;
+            height: 220px;
+            border: 1px solid rgba(117, 190, 255, 0.3);
+            background: rgba(20, 52, 91, 0.24);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 18px;
+            z-index: 0;
+            opacity: 0.45;
+            animation: floatCard 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .resume-card.left {
+            left: 8%;
+            top: 22%;
+            transform: rotate(-12deg);
+        }
+
+        .resume-card.right {
+            right: 8%;
+            bottom: 17%;
+            transform: rotate(12deg);
+            animation-delay: 2s;
+        }
+
+        .resume-title {
+            color: #78c5ff;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 17px;
+        }
+
+        .resume-line {
+            height: 5px;
+            border-radius: 5px;
+            background: rgba(140, 194, 255, 0.4);
+            margin: 11px 0;
+        }
+
+        .resume-line.short {
+            width: 55%;
+        }
+
+        .resume-line.medium {
+            width: 75%;
+        }
+
+        @keyframes floatCard {
+            0%, 100% {
+                margin-top: 0;
+            }
+            50% {
+                margin-top: -25px;
+            }
+        }
+
+        /* REGISTER CONTAINER */
+
+        .register-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 465px;
+            padding: 42px 38px;
+            background: rgba(8, 20, 43, 0.78);
+            border: 1px solid rgba(115, 183, 255, 0.3);
+            border-radius: 25px;
+            backdrop-filter: blur(22px);
+            box-shadow:
+                0 0 45px rgba(0, 119, 255, 0.12),
+                0 25px 80px rgba(0, 0, 0, 0.55);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 19px;
+            font-size: 30px;
+            background: linear-gradient(135deg, #087cff, #8d45ff);
+            box-shadow: 0 0 35px rgba(30, 130, 255, 0.4);
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .brand h1 span {
+            color: #54b7ff;
+        }
+
+        .brand p {
+            color: #9db4d2;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* FORM */
+
+        .form-heading {
+            margin-bottom: 25px;
+        }
+
+        .form-heading h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #9aacc7;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 21px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d8e8ff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .input-group input {
+            width: 100%;
+            height: 49px;
+            padding: 0 15px;
+            color: white;
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(126, 176, 235, 0.25);
+            border-radius: 11px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-group input::placeholder {
+            color: #788da9;
+        }
+
+        .input-group input:focus {
+            border-color: #42aaff;
+            box-shadow: 0 0 15px rgba(35, 145, 255, 0.18);
+            background: rgba(35, 100, 180, 0.12);
+        }
+
+        /* REGISTER BUTTON */
+
+        .register-button {
+            width: 100%;
+            height: 51px;
+            border: none;
+            border-radius: 11px;
+            margin-top: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            background: linear-gradient(100deg, #087cff, #6945ff);
+            box-shadow: 0 8px 25px rgba(30, 110, 255, 0.25);
+            transition: 0.3s;
+        }
+
+        .register-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(30, 130, 255, 0.45);
+        }
+
+        .register-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* MESSAGES */
+
+        .message {
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .message.error {
+            color: #ff7777;
+        }
+
+        .message.success {
+            color: #62e8b0;
+        }
+
+        /* LOGIN LINK */
+
+        .login-link {
+            margin-top: 25px;
+            text-align: center;
+            color: #a5b7d0;
+            font-size: 13px;
+        }
+
+        .login-link a {
+            color: #55b9ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .login-link a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #7287a6;
+            font-size: 11px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 650px) {
+            .resume-card {
+                display: none;
+            }
+
+            .register-container {
+                padding: 32px 23px;
+            }
+
+            .brand h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
-    <div class="panel" style="max-width:420px;margin:80px auto;padding:30px;">
-        <h1>AI ResumeRank</h1>
-        <h2>Create Recruiter Account</h2>
-        <p>Register to access the resume ranking platform.</p>
+    <!-- FLOATING RESUME VISUALS -->
+
+    <div class="resume-card left">
+        <div class="resume-title">CANDIDATE PROFILE</div>
+        <div class="resume-line"></div>
+        <div class="resume-line medium"></div>
+        <div class="resume-line short"></div>
+        <br>
+        <div class="resume-title">SKILLS</div>
+        <div class="resume-line medium"></div>
+        <div class="resume-line"></div>
+        <div class="resume-line short"></div>
+    </div>
+
+    <div class="resume-card right">
+        <div class="resume-title">AI RESUME ANALYSIS</div>
+        <div class="resume-line"></div>
+        <div class="resume-line short"></div>
+        <br>
+        <div class="resume-title">MATCH SCORE</div>
+        <div style="font-size:30px;color:#65c5ff;font-weight:bold;">
+            96%
+        </div>
+        <div class="resume-line medium"></div>
+    </div>
+
+
+    <!-- REGISTRATION FORM -->
+
+    <div class="register-container">
+
+        <div class="brand">
+
+            <div class="brand-icon">✦</div>
+
+            <h1>AI <span>ResumeRank</span></h1>
+
+            <p>Intelligent Recruitment. Smarter Decisions.</p>
+
+        </div>
+
+
+        <div class="form-heading">
+
+            <h2>Create Your Account</h2>
+
+            <p>
+                Join our intelligent recruitment platform
+                and experience smarter candidate selection.
+            </p>
+
+        </div>
+
 
         <form id="registerForm">
-            <label>Email Address</label>
-            <input type="email" id="email" required
-                   placeholder="Enter your email">
 
-            <label>Password</label>
-            <input type="password" id="password" required
-                   minlength="8" placeholder="Create a password">
+            <div class="input-group">
 
-            <button type="submit" id="registerButton">
-                Register
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    required
+                    autocomplete="email"
+                    placeholder="Enter your email address"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="password">Create Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    required
+                    minlength="8"
+                    autocomplete="new-password"
+                    placeholder="Create a password"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                id="registerButton"
+                class="register-button"
+            >
+                Create Account →
             </button>
+
         </form>
+
 
         <p id="message" class="message"></p>
 
-        <p>
-            Already registered?
-            <a href="login.html">Login here</a>
-        </p>
+
+        <div class="login-link">
+
+            Already have an account?
+
+            <a href="login.html">Sign In</a>
+
+        </div>
+
+
+        <div class="security-note">
+
+            ✦ Secure account registration powered by AWS Cognito
+
+        </div>
+
     </div>
 
+
+    <!-- AWS COGNITO -->
+
     <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+
     <script src="auth.js"></script>
 
+
     <script>
+
         document.getElementById("registerForm").addEventListener(
             "submit", function(event) {
+
                 event.preventDefault();
 
-                const email = document.getElementById("email").value.trim();
-                const password = document.getElementById("password").value;
-                const button = document.getElementById("registerButton");
-                const message = document.getElementById("message");
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const button =
+                    document.getElementById("registerButton");
+
+                const message =
+                    document.getElementById("message");
+
 
                 button.disabled = true;
-                button.textContent = "Registering...";
+                button.textContent = "Creating Account...";
+
+                message.textContent = "";
+                message.className = "message";
+
 
                 userPool.signUp(
                     email,
@@ -62,23 +491,38 @@
                         })
                     ],
                     null,
+
                     function(error, result) {
+
                         button.disabled = false;
-                        button.textContent = "Register";
+                        button.textContent = "Create Account →";
+
 
                         if (error) {
+
                             message.textContent = error.message;
+
                             message.className = "message error";
+
                             return;
+
                         }
 
-                        sessionStorage.setItem("verificationEmail", email);
+
+                        sessionStorage.setItem(
+                            "verificationEmail",
+                            email
+                        );
+
 
                         window.location.href = "verify.html";
+
                     }
                 );
+
             }
         );
+
     </script>
 
 </body>
